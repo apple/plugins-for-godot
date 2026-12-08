@@ -35,6 +35,8 @@ void uninitialize_example_module(godot::ModuleInitializationLevel p_level) {
     if (p_level != godot::MODULE_INITIALIZATION_LEVEL_SCENE) {
         return;
     }
+
+    PHASEAudioListener3D::clear_active_listeners();
 }
 
 extern "C" {

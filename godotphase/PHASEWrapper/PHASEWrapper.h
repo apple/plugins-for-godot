@@ -129,6 +129,12 @@ enum CalibrationMode
 */
 + (id)sharedInstance;
 
+/*! @method existingSharedInstance
+    @abstract Returns the shared instance if already created, without lazily creating one.
+    @return shared instance or nil
+*/
++ (nullable instancetype)existingSharedInstance;
+
 #if TARGET_OS_VISION
 /*! @method setUseClientRenderingMode
     @abstract Configure whether to initialize the PHASEEngine with PHASERenderingModeClient on visionOS.
@@ -143,6 +149,12 @@ enum CalibrationMode
     @return true on success, false otherwise
 */
 - (BOOL)isInitialized;
+
+/*! @method hasListener
+    @abstract Returns whether a PHASEListener is currently attached to the scene
+    @return true if a listener exists, false otherwise
+*/
+- (BOOL)hasListener;
 
 #if TARGET_OS_VISION
 /*! @method setWorldTransform
