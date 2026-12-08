@@ -329,9 +329,6 @@ void GDRKBridgeDelegate::setPHASETransform(GDRKTransform gdrk_transform) const {
 	transform.origin = convert(gdrk_transform.position);
 	transform.basis.set_quaternion(convert(gdrk_transform.orientation));
 	transform.basis.scale(convert(gdrk_transform.scale));
-	// godotphase's transform_to_simd_float4x4 treats Godot basis rows as SIMD
-	// columns, which transposes the rotation. Pre-transpose to compensate.
-	transform.basis.transpose();
 	phase_manager->call("set_world_transform", transform);
 }
 

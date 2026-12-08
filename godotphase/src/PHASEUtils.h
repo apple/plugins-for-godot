@@ -21,11 +21,11 @@ namespace PHASEUtils {
         const godot::Basis& basis = transform.basis;
         const godot::Vector3& origin = transform.origin;
 
-        // simd_float4x4 is column-major, so we construct columns
+        // godot::Basis indexes rows (basis[row][col]), while simd_float4x4 is column-major.
         return simd_matrix(
-            simd_make_float4(basis[0][0], basis[0][1], basis[0][2], 0.0f),  // column 0
-            simd_make_float4(basis[1][0], basis[1][1], basis[1][2], 0.0f),  // column 1
-            simd_make_float4(basis[2][0], basis[2][1], basis[2][2], 0.0f),  // column 2
+            simd_make_float4(basis[0][0], basis[1][0], basis[2][0], 0.0f),  // column 0
+            simd_make_float4(basis[0][1], basis[1][1], basis[2][1], 0.0f),  // column 1
+            simd_make_float4(basis[0][2], basis[1][2], basis[2][2], 0.0f),  // column 2
             simd_make_float4(origin.x, origin.y, origin.z, 1.0f)            // column 3 (translation)
         );
     }
